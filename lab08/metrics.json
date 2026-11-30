@@ -1,0 +1,1 @@
+{"project": "Edge-Optimized CNN", "dataset": "Fashion-MNIST", "baseline_accuracy": 0.9131, "baseline_params": 688138, "target_latency_ms": 50, "target_size_mb": 5}
