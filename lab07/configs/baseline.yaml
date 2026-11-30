@@ -1,0 +1,23 @@
+seed: 42
+data:
+  name: FashionMNIST
+  root: ./data
+  batch_size: 128
+  num_workers: 2
+  mean: 0.2860
+  std: 0.3530
+  val_size: 5000
+model:
+  name: OversizedCNN
+  num_classes: 10
+training:
+  epochs: 5
+  lr: 0.001
+  optimizer: Adam
+  scheduler: none
+checkpoint:
+  dir: lab07/checkpoints
+  save_every: 1
+mlflow:
+  experiment: lab07
+  tracking_uri: file:./mlflow
