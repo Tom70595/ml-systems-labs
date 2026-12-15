@@ -1,36 +1,31 @@
 # Individual Project Proposal — Lab 6
 
-**Student:**  <TINOMUDAISHE TOM>
-**Student ID:** <70595>
+**Student:** Tinomudaishe Tom  
+**Student ID:** 70595  
 
 ## Problem
-Deploy a lightweight image classifier for Fashion-MNIST (10-class clothing items) on a
-resource-constrained edge device with strict latency and memory budgets.
+Small-scale farmers and local growers often cannot rely on constant cloud connectivity or expensive hardware to detect plant diseases early. A lightweight image classifier running locally on a cheap edge device (such as a basic CPU or a mobile-class processor) can classify leaf images in real time while staying within strict latency and memory limits.
 
 ## Dataset
-Fashion-MNIST: 60,000 train + 10,000 test 28x28 grayscale images. Split: 55,000 train /
-5,000 validation / 10,000 test (seed 42), normalization mean 0.2860, std 0.3530.
+A subset of the PlantVillage / New Plant Diseases dataset (RGB leaf images). To keep training feasible on CPU hardware, I will select a balanced subset of 4 classes (1 healthy and 3 common diseases) and resize images to 64x64. The data will be split into train, validation, and test sets using a fixed seed (42) and standard RGB normalization.
 
 ## Model
-Small CNN (131k params, ~0.5 MB FP32) from Lab 3, which reached 89.47% test accuracy in
-5 epochs — the best cost/accuracy trade-off among CNN, MLP, and Attention baselines.
+An adapted version of the Lab 3 Small CNN taking 3x64x64 RGB inputs, compared against a small MLP baseline. Baseline target is around 90% validation accuracy on the selected subset.
 
 ## Success Metric
-Validation accuracy ≥ 89.0% (within 0.5% of the FP32 baseline) after optimization.
+Validation accuracy >= 89% after optimization (within about 1% of the FP32 baseline).
 
 ## Deployment Constraints
-- Inference latency ≤ 50 ms per image (batch 1, CPU)
-- Model size ≤ 5 MB
-- Current baseline: 0.38 ms latency, ~0.5 MB → ample headroom
+- Inference latency <= 50 ms per image (batch 1, CPU)
+- Model size <= 5 MB
+- Target hardware: CPU-only edge device / mobile-class processor
 
 ## Planned Optimization
-Post-training **INT8 dynamic quantization** (`torch.quantization.quantize_dynamic`).
-Rationale: the CNN is dominated by Linear + Conv2d weights; quantization is the lowest-
-effort method that preserves the existing training pipeline, should reduce model size by
-~4x (0.5 MB → ~0.13 MB) and can cut CPU latency. I will compare FP32 vs INT8 on
-accuracy, latency, and size and document the trade-off.
+Post-training INT8 dynamic quantization, along with evaluation of pruning and knowledge distillation (from Labs 7-8). I will compare FP32, INT8, pruned, and distilled variants across accuracy, latency, and model size to select the best deployment candidate.
 
 ## Deliverables
-- Optimized model artifact + evaluation script
-- Accuracy/latency/size comparison table
-- Reproducible config + checkpoint
+- Reproducible YAML-driven training pipeline
+- Trained baseline model and metrics.json
+- Optimized (quantized) model artifact
+- FastAPI inference service with tests and CI
+- Accuracy, latency, and size comparison table
