@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+POST,/predict,"ConnectionRefusedError(111, 'Connection refused')",98

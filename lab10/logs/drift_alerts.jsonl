@@ -1,0 +1,2 @@
+{"label": "normal", "ks_statistic": 0.0625, "p_value": 0.9650479609728606, "alert": false, "message": "No drift"}
+{"label": "drifted", "ks_statistic": 0.5078125, "p_value": 2.189432298471077e-15, "alert": true, "message": "DRIFT DETECTED - trigger retraining review"}
